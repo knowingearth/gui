@@ -286,6 +286,13 @@
 			<artifactId>javase</artifactId>
 			<version>3.5.1</version>
 		</dependency>
+
+		<!-- 限流器 -->
+		<dependency>
+			<groupId>com.alibaba.csp</groupId>
+			<artifactId>sentinel-core</artifactId>
+			<version>1.8.6</version>
+		</dependency>
 	</dependencies>
 
 	<repositories>
