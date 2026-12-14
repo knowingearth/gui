@@ -78,6 +78,11 @@ public class SentinelUtil {
         List<FlowRule> rules = new ArrayList<>();
         rules.add(rule);
 
+        /*
+         * loadRules是整体覆盖，不是增量追加。如果需要临时调整某个规则的阈值，需要new个新对象重新loadRules，而不是找到指定规则setCount()
+         * 1、可以将所有规则声明好后，一次性loadRules()
+         * 2、先FlowRuleManager.getRules()，再增量添加新规则后，重新loadRules()
+         */
         FlowRuleManager.loadRules(rules);
 
         return Boolean.TRUE;
