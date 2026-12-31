@@ -40,7 +40,13 @@ POST /ecard_index_202401/_update_by_query
     "source": "ctx._source.timeEnd = '2025-10-21 23:59:59'"
   }
 }
-
+"script": {
+    "source": "ctx._source.field1 = params.val1; ctx._source.field2 = params.val2; ctx._source.field3 = '固定值'",
+    "params": {
+      "val1": "新值1",
+      "val2": "新值2"
+    }
+  }
 
 get /goods/_search
 {
